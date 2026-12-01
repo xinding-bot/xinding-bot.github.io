@@ -61,14 +61,16 @@
               <button class="psi-hotspot" data-psi="zetta" style="--x:2%;--y:41.9%;--w:38.7%;--h:39.3%" aria-label="Explore Zetta: closed-loop harness" aria-controls="psi-detail" aria-pressed="false"></button>
               <button class="psi-hotspot" data-psi="zeva" style="--x:4.9%;--y:48.1%;--w:32.9%;--h:22.2%" aria-label="Explore Zeva: in-context causal learning" aria-controls="psi-detail" aria-pressed="true"></button>
               <button class="psi-hotspot" data-psi="infra" style="--x:2%;--y:84%;--w:38.7%;--h:11.4%" aria-label="Explore Z-Infra on robots" aria-controls="psi-detail" aria-pressed="false"></button>
-              <button class="psi-hotspot" data-psi="system2" style="--x:52.1%;--y:17.5%;--w:46%;--h:20.2%" aria-label="Explore System 2 continual distillation" aria-controls="psi-detail" aria-pressed="false"></button>
-              <button class="psi-hotspot" data-psi="ego" style="--x:52.1%;--y:40.1%;--w:46%;--h:20.1%" aria-label="Explore Zeva-Ego: policy learning from egocentric video" aria-controls="psi-detail" aria-pressed="false"></button>
+              <button class="psi-hotspot" data-psi="steerdistill" style="--x:52.1%;--y:17.5%;--w:46%;--h:20.2%" aria-label="Explore SteerDistill: System 2 continual distillation" aria-controls="psi-detail" aria-pressed="false"></button>
+              <button class="psi-hotspot" data-psi="rsr" style="--x:52.1%;--y:40.1%;--w:46%;--h:20.1%" aria-label="Explore Zetta-RSR: Zeva policy continual learning" aria-controls="psi-detail" aria-pressed="false"></button>
               <button class="psi-hotspot" data-psi="zetta" style="--x:52.1%;--y:62.7%;--w:46%;--h:20.2%" aria-label="Explore Zetta evolution in the cloud" aria-controls="psi-detail" aria-pressed="false"></button>
               <button class="psi-hotspot" data-psi="infra" style="--x:52.1%;--y:85.2%;--w:46%;--h:10.2%" aria-label="Explore Z-Infra on servers" aria-controls="psi-detail" aria-pressed="false"></button>
             </div>
             <div class="psi-selectors" role="group" aria-label="Select research module">
               <button data-psi="zeva" aria-controls="psi-detail" aria-pressed="true">Zeva <span>Model</span></button>
               <button data-psi="ego" aria-controls="psi-detail" aria-pressed="false">Zeva-Ego <span>Learning</span></button>
+              <button data-psi="rsr" aria-controls="psi-detail" aria-pressed="false">Zetta-RSR <span>Policy learning</span></button>
+              <button data-psi="steerdistill" aria-controls="psi-detail" aria-pressed="false">SteerDistill <span>Distillation</span></button>
               <button data-psi="zetta" aria-controls="psi-detail" aria-pressed="false">Zetta <span>Harness</span></button>
               <button data-psi="infra" aria-controls="psi-detail" aria-pressed="false">Z-Infra <span>Infrastructure</span></button>
               <button data-psi="system2" aria-controls="psi-detail" aria-pressed="false">System 2 <span>Reasoning</span></button>
@@ -97,6 +99,22 @@
                 <p class="psi-result">1K+ GitHub stars in three weeks · Hugging Face Daily Papers #1</p>
                 <div class="psi-links"><a href="https://arxiv.org/abs/2608.16590">Paper ↗</a><a href="https://mp.weixin.qq.com/s/dgrptmhUPzZwcubdwUAqFw">机器之心 ↗</a></div>
               </article>
+              <article data-psi-panel="rsr" hidden>
+                <p class="psi-eyebrow">POLICY CONTINUAL LEARNING · REAL–SIM–REAL</p>
+                <h3>Zetta-RSR</h3>
+                <p class="psi-subtitle">Scaling VLA Post-Training with Interface-Guided Real–Sim–Real Data Collection</p>
+                <p>Explores the VLA's capability boundary in simulation, then uses Entry, Exit, Failure Critic, and Recovery interfaces to guide real-robot collaboration. Verified corrective trajectories support successive post-training rounds, turning external agent assistance into the policy's own action capabilities.</p>
+                <p class="psi-result">π0.5 after C&amp;R distillation: 79.2% success / 64.4% OOD success, evaluated with external C&amp;R disabled.</p>
+                <div class="psi-links"><a href="https://arxiv.org/abs/2611.41455">Paper ↗</a><a href="#paper-zetta-rsr">Publication details ↓</a></div>
+              </article>
+              <article data-psi-panel="steerdistill" hidden>
+                <p class="psi-eyebrow">SYSTEM 2 CONTINUAL DISTILLATION · LOW-BIT AGENTS</p>
+                <h3>SteerDistill</h3>
+                <p class="psi-subtitle">Quantizing LLM Agents via Closed-Loop Teacher Steering</p>
+                <p>A full-precision teacher guides a quantized agent to correct failed decisions using execution feedback. Locally verified corrections are distilled into the student, which acts without teacher guidance at inference.</p>
+                <p class="psi-result">Qwen3-8B W4A16: 53.18 five-benchmark mean, within 0.36 points of BF16 (53.54).</p>
+                <div class="psi-links"><a href="https://arxiv.org/abs/2611.13410">Paper ↗</a><a href="https://air-embodied-brain.github.io/SteerDistill">Project ↗</a><a href="https://github.com/air-embodied-brain/SteerDistill">Code ↗</a></div>
+              </article>
               <article data-psi-panel="infra" hidden>
                 <p class="psi-eyebrow">04 / INFRASTRUCTURE · ROBOT ↔ CLOUD</p>
                 <h3>Z-Infra</h3>
@@ -106,9 +124,9 @@
               </article>
               <article data-psi-panel="system2" hidden>
                 <p class="psi-eyebrow">05 / REASONING · SYSTEM 2</p>
-                <h3>Reasoning, planning &amp; continual distillation</h3>
+                <h3>Reasoning &amp; planning</h3>
                 <p class="psi-subtitle">High-level guidance, invoked when needed</p>
-                <p>On the robot, a small multimodal language model provides subtask plans, tool calls, and recovery guidance when execution needs higher-level reasoning. In the cloud, the diagram connects larger teacher models to continual distillation and an updated small model.</p>
+                <p>On the robot, a small multimodal language model provides subtask plans, tool calls, and recovery guidance when execution needs higher-level reasoning. Explore SteerDistill in the cloud-side System 2 module for the associated teacher-steering and distillation work.</p>
                 <p class="psi-result">Architecture component · Complements the System 1 Zeva policy and Zetta harness.</p>
               </article>
             </div>
@@ -271,6 +289,23 @@
 <tr>
   <td colspan="2" style="padding:16px 0 4px 16px;">
     <h3 style="margin:0;font-size:16px;font-weight:600;color:#333;border-bottom:1px solid #ddd;padding-bottom:6px;">Embodiment</h3>
+  </td>
+</tr>
+
+<!-- Zetta-RSR -->
+<tr id="paper-zetta-rsr" style="background-color:#f3f5fc;">
+  <td style="padding:16px;width:35%;vertical-align:middle">
+    <a href="https://arxiv.org/abs/2611.41455"><img src="images/zetta-rsr-overview.png" width="100%" alt="Zetta-RSR: simulation exploration, real-robot assistance, and internalization in the VLA"></a>
+  </td>
+  <td style="padding:8px;width:65%;vertical-align:middle">
+    <a href="https://arxiv.org/abs/2611.41455"><span class="papertitle" style="color:#46549b;">Zetta-RSR: Scaling VLA Post-Training with Interface-Guided Real–Sim–Real Data Collection</span></a>
+    <br>
+    Yikai Zheng*, Fu Chen*, <strong>Xin Ding*</strong>, Kejun Gao, Xuanyi Xie, Xiangyu Li, Bingjia Huang, Kun Li, Hao Wu, Yunxin Liu, Ting Cao<sup>†</sup>
+    <br>
+    <em>Preprint</em>, 2026 &nbsp;<strong style="color:#46549b;">(Co-First Author)</strong>
+    <br>
+    <a href="https://arxiv.org/abs/2611.41455">arXiv</a>
+    <p>Bootstraps continual VLA post-training through interface-guided Real–Sim–Real data collection. Entry, Exit, Failure Critic, and Recovery connect simulation exploration to real-robot assistance, turning verified corrections into policy training data. On π0.5, the C&amp;R-distilled VLA reaches 79.2% success and 64.4% OOD success with external C&amp;R disabled.</p>
   </td>
 </tr>
 
@@ -615,6 +650,25 @@
 <tr>
   <td colspan="2" style="padding:16px 0 4px 16px;">
     <h3 style="margin:0;font-size:16px;font-weight:600;color:#333;border-bottom:1px solid #ddd;padding-bottom:6px;">Model Compression</h3>
+  </td>
+</tr>
+
+<!-- SteerDistill -->
+<tr id="paper-steerdistill" style="background-color:#f2f8f2;">
+  <td style="padding:16px;width:35%;vertical-align:middle">
+    <a href="https://arxiv.org/abs/2611.13410"><img src="images/steerdistill-overview.png" width="100%" alt="SteerDistill: closed-loop teacher steering corrects quantized agent behavior and distills corrections for unassisted inference"></a>
+  </td>
+  <td style="padding:8px;width:65%;vertical-align:middle">
+    <a href="https://arxiv.org/abs/2611.13410"><span class="papertitle" style="color:#376750;">SteerDistill: Quantizing LLM Agents via Closed-Loop Teacher Steering</span></a>
+    <br>
+    Genming Cui*, Xiangyu Li*, Zixu Hao, <strong>Xin Ding</strong>, Yunxin Liu, Ting Cao<sup>§</sup>
+    <br>
+    <em>Preprint</em>, 2026
+    <br>
+    <a href="https://arxiv.org/abs/2611.13410">arXiv</a> /
+    <a href="https://air-embodied-brain.github.io/SteerDistill">Project Page</a> /
+    <a href="https://github.com/air-embodied-brain/SteerDistill">Code</a>
+    <p>Quantization-aware distillation for LLM agents: a full-precision teacher steers failed student decisions through execution feedback, and locally verified corrections are internalized for inference without teacher guidance. Qwen3-8B W4A16 achieves a five-benchmark mean of 53.18, close to BF16's 53.54; on τ²-Bench, it exceeds QeRL by 1.84 percentage points with 67% fewer training GPU hours.</p>
   </td>
 </tr>
 

@@ -165,7 +165,8 @@ span.highlight {
   border-color: #5969b5; box-shadow: 0 0 0 2px #5969b522; background: #5969b50a;
 }
 .psi-hotspot[data-psi="zetta"][aria-pressed="true"] { border-color: #c96955; box-shadow: 0 0 0 2px #c9695522; background: #c969550a; }
-.psi-hotspot[data-psi="system2"][aria-pressed="true"] { border-color: #52856f; box-shadow: 0 0 0 2px #52856f22; background: #52856f0a; }
+.psi-hotspot[data-psi="system2"][aria-pressed="true"],
+.psi-hotspot[data-psi="steerdistill"][aria-pressed="true"] { border-color: #52856f; box-shadow: 0 0 0 2px #52856f22; background: #52856f0a; }
 .psi-hotspot:hover { background: #ffffff20; }
 .psi-overview button:focus-visible { outline: 3px solid #1772d0; outline-offset: 3px; }
 .psi-selectors { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 12px; }
@@ -176,13 +177,15 @@ span.highlight {
 .psi-selectors span { font-size: 10px; margin-left: 5px; opacity: .75; }
 .psi-selectors button[aria-pressed="true"] { background: #eef0fb; border-color: #5969b5; color: #46549b; }
 .psi-selectors button[data-psi="zetta"][aria-pressed="true"] { background: #fff1eb; border-color: #c96955; color: #ac5342; }
-.psi-selectors button[data-psi="system2"][aria-pressed="true"] { background: #eff6ef; border-color: #52856f; color: #376750; }
+.psi-selectors button[data-psi="system2"][aria-pressed="true"],
+.psi-selectors button[data-psi="steerdistill"][aria-pressed="true"] { background: #eff6ef; border-color: #52856f; color: #376750; }
 .psi-detail {
   min-height: 240px; box-sizing: border-box; background: #f7f8fd; border: 1px solid #dce1ef;
   border-top: 3px solid #5969b5; border-radius: 8px; padding: 23px 25px;
 }
 .psi-detail[data-active="zetta"] { background: #fff8f3; border-color: #ecd6cb; border-top-color: #c96955; }
-.psi-detail[data-active="system2"] { background: #f5f9f3; border-color: #d4e2d4; border-top-color: #52856f; }
+.psi-detail[data-active="system2"],
+.psi-detail[data-active="steerdistill"] { background: #f5f9f3; border-color: #d4e2d4; border-top-color: #52856f; }
 .psi-detail h3 { font-size: 24px; margin: 0 0 7px; letter-spacing: -.5px; }
 .psi-detail p { line-height: 1.65; margin: 10px 0; }
 .psi-detail .psi-subtitle { margin-top: 0; font-size: 14px; font-weight: 700; }
