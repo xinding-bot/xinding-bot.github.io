@@ -194,6 +194,9 @@ span.highlight {
 .psi-detail h3 { font-size: 24px; margin: 0 0 7px; letter-spacing: -.5px; }
 .psi-related-work { margin-top: 22px; padding-top: 22px; border-top: 1px solid #dce1ef; }
 .psi-detail p { line-height: 1.65; margin: 10px 0; }
+.psi-detail .psi-roles { display: flex; flex-wrap: wrap; gap: 6px; margin: 9px 0 13px; }
+.psi-roles span { border: 1px solid #d3d9ef; border-radius: 4px; padding: 3px 8px; background: #eaf0fc; color: #46549b; font-size: 11px; font-weight: 700; line-height: 1.5; }
+.psi-detail[data-active="zetta"] .psi-roles span { border-color: #ecd6cb; background: #fcece4; color: #ac5342; }
 .psi-detail .psi-subtitle { margin-top: 0; font-size: 14px; font-weight: 700; }
 .psi-detail .psi-result { font-size: 12px; color: #59675f; }
 .psi-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
