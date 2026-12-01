@@ -59,7 +59,7 @@
               <img src="images/psi-overview.png" width="1800" height="900" alt="PSI architecture: on-robot System 2 reasoning guides the Zetta harness and System 1 Zeva policy. Interaction traces feed cloud continual learning, and updated models and harnesses return to robots. Z-Infra supports both sides.">
               <button class="psi-hotspot" data-psi="system2" style="--x:4.2%;--y:19.3%;--w:34.3%;--h:14.3%" aria-label="Explore System 2: reasoning and planning" aria-controls="psi-detail" aria-pressed="false"></button>
               <button class="psi-hotspot" data-psi="zetta" style="--x:2%;--y:41.9%;--w:38.7%;--h:39.3%" aria-label="Explore Zetta: closed-loop harness" aria-controls="psi-detail" aria-pressed="false"></button>
-              <button class="psi-hotspot" data-psi="zeva" style="--x:4.9%;--y:48.1%;--w:32.9%;--h:22.2%" aria-label="Explore Zeva: in-context causal learning" aria-controls="psi-detail" aria-pressed="true"></button>
+              <button class="psi-hotspot" data-psi="zeva" style="--x:4.9%;--y:48.1%;--w:32.9%;--h:22.2%" aria-label="Explore Zeva and Zeva-Ego: on-robot Zeva policy model" aria-controls="psi-detail" aria-pressed="true"></button>
               <button class="psi-hotspot" data-psi="infra" style="--x:2%;--y:84%;--w:38.7%;--h:11.4%" aria-label="Explore Z-Infra on robots" aria-controls="psi-detail" aria-pressed="false"></button>
               <button class="psi-hotspot" data-psi="steerdistill" style="--x:52.1%;--y:17.5%;--w:46%;--h:20.2%" aria-label="Explore SteerDistill: System 2 continual distillation" aria-controls="psi-detail" aria-pressed="false"></button>
               <button class="psi-hotspot" data-psi="rsr" style="--x:52.1%;--y:40.1%;--w:46%;--h:20.1%" aria-label="Explore Zetta-RSR: Zeva policy continual learning" aria-controls="psi-detail" aria-pressed="false"></button>
@@ -67,8 +67,7 @@
               <button class="psi-hotspot" data-psi="infra" style="--x:52.1%;--y:85.2%;--w:46%;--h:10.2%" aria-label="Explore Z-Infra on servers" aria-controls="psi-detail" aria-pressed="false"></button>
             </div>
             <div class="psi-selectors" role="group" aria-label="Select research module">
-              <button data-psi="zeva" aria-controls="psi-detail" aria-pressed="true">Zeva <span>Model</span></button>
-              <button data-psi="ego" aria-controls="psi-detail" aria-pressed="false">Zeva-Ego <span>Learning</span></button>
+              <button data-psi="zeva" aria-controls="psi-detail" aria-pressed="true">Zeva / Zeva-Ego <span>On-robot model</span></button>
               <button data-psi="rsr" aria-controls="psi-detail" aria-pressed="false">Zetta-RSR <span>Policy learning</span></button>
               <button data-psi="steerdistill" aria-controls="psi-detail" aria-pressed="false">SteerDistill <span>Distillation</span></button>
               <button data-psi="zetta" aria-controls="psi-detail" aria-pressed="false">Zetta <span>Harness</span></button>
@@ -77,19 +76,19 @@
             </div>
             <div id="psi-detail" class="psi-detail" data-active="zeva" role="region" aria-label="Research module details" aria-live="polite" aria-atomic="true">
               <article data-psi-panel="zeva">
-                <p class="psi-eyebrow">01 / MODEL · IN-CONTEXT CAUSAL LEARNING</p>
+                <p class="psi-eyebrow">ON-ROBOT · ZEVA POLICY MODEL</p>
                 <h3>Zeva</h3>
                 <p class="psi-subtitle">In-Context Causal Learning for Generalizable Embodied Manipulation</p>
                 <p>A World-Action Model that learns how actions change the world from demonstrations and self-exploration. Retrieved action–effect experience guides future decisions, enabling deployment-time adaptation with frozen model weights.</p>
                 <div class="psi-links"><a href="https://arxiv.org/abs/2608.30880">Paper ↗</a><a href="https://air-embodied-brain.github.io/Zeva">Project ↗</a></div>
-              </article>
-              <article data-psi-panel="ego" hidden>
-                <p class="psi-eyebrow">02 / LEARNING · EGOCENTRIC EXPERIENCE</p>
+                <div class="psi-related-work">
+                <p class="psi-eyebrow">EGOCENTRIC PRIORS + IN-CONTEXT CAUSAL LEARNING</p>
                 <h3>Zeva-Ego</h3>
                 <p class="psi-subtitle">Egocentric Mid-Training with In-Context Causal Learning for Robot Manipulation</p>
                 <p>Learns action-centered physical priors from labeled and unlabeled human egocentric video, then adapts through robot action–effect feedback with ICCL. Human experience builds the prior; robot interaction refines behavior without deployment-time parameter updates.</p>
                 <p class="psi-result">10K hours of ego video: RoboTwin success 63.8% → 75.3%. Interaction experience: 58% → 89% within four attempts.</p>
                 <div class="psi-links"><a href="https://arxiv.org/abs/2609.24411">Paper ↗</a><a href="https://air-embodied-brain.github.io/Zeva-Ego/">Project ↗</a></div>
+                </div>
               </article>
               <article data-psi-panel="zetta" hidden>
                 <p class="psi-eyebrow">03 / HARNESS · CLOSED-LOOP EVOLUTION</p>
@@ -105,7 +104,7 @@
                 <p class="psi-subtitle">Scaling VLA Post-Training with Interface-Guided Real–Sim–Real Data Collection</p>
                 <p>Explores the VLA's capability boundary in simulation, then uses Entry, Exit, Failure Critic, and Recovery interfaces to guide real-robot collaboration. Verified corrective trajectories support successive post-training rounds, turning external agent assistance into the policy's own action capabilities.</p>
                 <p class="psi-result">π0.5 after C&amp;R distillation: 79.2% success / 64.4% OOD success, evaluated with external C&amp;R disabled.</p>
-                <div class="psi-links"><a href="https://arxiv.org/abs/2611.41455">Paper ↗</a><a href="#paper-zetta-rsr">Publication details ↓</a></div>
+                <div class="psi-links"><a href="https://arxiv.org/abs/2611.41455">Paper ↗</a><a href="#demo-zetta-rsr">Demos ↓</a><a href="#paper-zetta-rsr">Publication details ↓</a></div>
               </article>
               <article data-psi-panel="steerdistill" hidden>
                 <p class="psi-eyebrow">SYSTEM 2 CONTINUAL DISTILLATION · LOW-BIT AGENTS</p>
@@ -186,6 +185,29 @@
           </tbody></table>
 
           <table style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+
+<!-- Demo: Zetta-RSR -->
+<tr id="demo-zetta-rsr">
+  <td style="padding:8px 16px;width:100%;vertical-align:top">
+    <p style="margin:0 0 12px;"><strong style="color:#46549b;font-size:1.05em;">Zetta-RSR</strong> — Interface-guided Real–Sim–Real data collection and VLA post-training</p>
+    <div class="rsr-demos">
+      <figure>
+        <video controls playsinline preload="none" poster="images/zetta-rsr-demo1.jpg" aria-label="Zetta-RSR demo 1">
+          <source src="demos/zetta-rsr-demo1.mp4" type="video/mp4">
+          <a href="demos/zetta-rsr-demo1.mp4">Watch Zetta-RSR demo 1</a>
+        </video>
+        <figcaption>Demo 1 <span>6:32</span></figcaption>
+      </figure>
+      <figure>
+        <video controls playsinline preload="none" poster="images/zetta-rsr-demo2.jpg" aria-label="Zetta-RSR demo 2">
+          <source src="demos/zetta-rsr-demo2.mp4" type="video/mp4">
+          <a href="demos/zetta-rsr-demo2.mp4">Watch Zetta-RSR demo 2</a>
+        </video>
+        <figcaption>Demo 2 <span>2:25</span></figcaption>
+      </figure>
+    </div>
+  </td>
+</tr>
 
 <!-- Demo: Zetta -->
 <tr>
@@ -304,7 +326,8 @@
     <br>
     <em>Preprint</em>, 2026 &nbsp;<strong style="color:#46549b;">(Co-First &amp; Corresponding Author)</strong>
     <br>
-    <a href="https://arxiv.org/abs/2611.41455">arXiv</a>
+    <a href="https://arxiv.org/abs/2611.41455">arXiv</a> /
+    <a href="#demo-zetta-rsr">Demos</a>
     <p>Bootstraps continual VLA post-training through interface-guided Real–Sim–Real data collection. Entry, Exit, Failure Critic, and Recovery connect simulation exploration to real-robot assistance, turning verified corrections into policy training data. On π0.5, the C&amp;R-distilled VLA reaches 79.2% success and 64.4% OOD success with external C&amp;R disabled.</p>
   </td>
 </tr>

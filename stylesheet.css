@@ -142,6 +142,11 @@ span.highlight {
 }
 
 /* Research vision: original diagram with responsive interaction regions. */
+.rsr-demos { display: flex; flex-wrap: wrap; gap: 16px; }
+.rsr-demos figure { flex: 1 1 280px; min-width: 0; margin: 0; }
+.rsr-demos video { display: block; width: 100%; height: auto; aspect-ratio: 960 / 544; border-radius: 6px; background: #18241f; }
+.rsr-demos figcaption { display: flex; justify-content: space-between; padding: 7px 0; font-size: 12px; color: #52625d; }
+.rsr-demos figcaption span { color: #77817b; }
 .psi-overview {
   margin: 16px 16px 30px;
   color: #233c36;
@@ -187,6 +192,7 @@ span.highlight {
 .psi-detail[data-active="system2"],
 .psi-detail[data-active="steerdistill"] { background: #f5f9f3; border-color: #d4e2d4; border-top-color: #52856f; }
 .psi-detail h3 { font-size: 24px; margin: 0 0 7px; letter-spacing: -.5px; }
+.psi-related-work { margin-top: 22px; padding-top: 22px; border-top: 1px solid #dce1ef; }
 .psi-detail p { line-height: 1.65; margin: 10px 0; }
 .psi-detail .psi-subtitle { margin-top: 0; font-size: 14px; font-weight: 700; }
 .psi-detail .psi-result { font-size: 12px; color: #59675f; }
