@@ -44,6 +44,78 @@
             </tr>
           </tbody></table>
 
+          <!-- Interactive research overview -->
+          <section class="psi-overview" aria-labelledby="psi-heading">
+            <div class="psi-heading-row">
+              <div>
+                <p class="psi-eyebrow">RESEARCH VISION</p>
+                <h2 id="psi-heading">Physical Self-Improvement</h2>
+              </div>
+              <a class="psi-full-image" href="images/psi-overview.png" target="_blank" rel="noopener">View full-size diagram ↗</a>
+            </div>
+            <p class="psi-intro">Building embodied agents that improve through experience — connecting models, harnesses, and infrastructure.</p>
+            <p class="psi-hint" id="psi-instructions">Hover, focus, or tap a module to explore the work behind it.</p>
+            <div class="psi-diagram" role="group" aria-label="Interactive PSI architecture" aria-describedby="psi-instructions">
+              <img src="images/psi-overview.png" width="1800" height="900" alt="PSI architecture: on-robot System 2 reasoning guides the Zetta harness and System 1 Zeva policy. Interaction traces feed cloud continual learning, and updated models and harnesses return to robots. Z-Infra supports both sides.">
+              <button class="psi-hotspot" data-psi="system2" style="--x:4.2%;--y:19.3%;--w:34.3%;--h:14.3%" aria-label="Explore System 2: reasoning and planning" aria-controls="psi-detail" aria-pressed="false"></button>
+              <button class="psi-hotspot" data-psi="zetta" style="--x:2%;--y:41.9%;--w:38.7%;--h:39.3%" aria-label="Explore Zetta: closed-loop harness" aria-controls="psi-detail" aria-pressed="false"></button>
+              <button class="psi-hotspot" data-psi="zeva" style="--x:4.9%;--y:48.1%;--w:32.9%;--h:22.2%" aria-label="Explore Zeva: in-context causal learning" aria-controls="psi-detail" aria-pressed="true"></button>
+              <button class="psi-hotspot" data-psi="infra" style="--x:2%;--y:84%;--w:38.7%;--h:11.4%" aria-label="Explore Z-Infra on robots" aria-controls="psi-detail" aria-pressed="false"></button>
+              <button class="psi-hotspot" data-psi="system2" style="--x:52.1%;--y:17.5%;--w:46%;--h:20.2%" aria-label="Explore System 2 continual distillation" aria-controls="psi-detail" aria-pressed="false"></button>
+              <button class="psi-hotspot" data-psi="ego" style="--x:52.1%;--y:40.1%;--w:46%;--h:20.1%" aria-label="Explore Zeva-Ego: policy learning from egocentric video" aria-controls="psi-detail" aria-pressed="false"></button>
+              <button class="psi-hotspot" data-psi="zetta" style="--x:52.1%;--y:62.7%;--w:46%;--h:20.2%" aria-label="Explore Zetta evolution in the cloud" aria-controls="psi-detail" aria-pressed="false"></button>
+              <button class="psi-hotspot" data-psi="infra" style="--x:52.1%;--y:85.2%;--w:46%;--h:10.2%" aria-label="Explore Z-Infra on servers" aria-controls="psi-detail" aria-pressed="false"></button>
+            </div>
+            <div class="psi-selectors" role="group" aria-label="Select research module">
+              <button data-psi="zeva" aria-controls="psi-detail" aria-pressed="true">Zeva <span>Model</span></button>
+              <button data-psi="ego" aria-controls="psi-detail" aria-pressed="false">Zeva-Ego <span>Learning</span></button>
+              <button data-psi="zetta" aria-controls="psi-detail" aria-pressed="false">Zetta <span>Harness</span></button>
+              <button data-psi="infra" aria-controls="psi-detail" aria-pressed="false">Z-Infra <span>Infrastructure</span></button>
+              <button data-psi="system2" aria-controls="psi-detail" aria-pressed="false">System 2 <span>Reasoning</span></button>
+            </div>
+            <div id="psi-detail" class="psi-detail" data-active="zeva" role="region" aria-label="Research module details" aria-live="polite" aria-atomic="true">
+              <article data-psi-panel="zeva">
+                <p class="psi-eyebrow">01 / MODEL · IN-CONTEXT CAUSAL LEARNING</p>
+                <h3>Zeva</h3>
+                <p class="psi-subtitle">In-Context Causal Learning for Generalizable Embodied Manipulation</p>
+                <p>A World-Action Model that learns how actions change the world from demonstrations and self-exploration. Retrieved action–effect experience guides future decisions, enabling deployment-time adaptation with frozen model weights.</p>
+                <div class="psi-links"><a href="https://arxiv.org/abs/2608.30880">Paper ↗</a><a href="https://air-embodied-brain.github.io/Zeva">Project ↗</a></div>
+              </article>
+              <article data-psi-panel="ego" hidden>
+                <p class="psi-eyebrow">02 / LEARNING · EGOCENTRIC EXPERIENCE</p>
+                <h3>Zeva-Ego</h3>
+                <p class="psi-subtitle">Egocentric Mid-Training with In-Context Causal Learning for Robot Manipulation</p>
+                <p>Learns action-centered physical priors from labeled and unlabeled human egocentric video, then adapts through robot action–effect feedback with ICCL. Human experience builds the prior; robot interaction refines behavior without deployment-time parameter updates.</p>
+                <p class="psi-result">10K hours of ego video: RoboTwin success 63.8% → 75.3%. Interaction experience: 58% → 89% within four attempts.</p>
+                <div class="psi-links"><a href="https://arxiv.org/abs/2609.24411">Paper ↗</a><a href="https://air-embodied-brain.github.io/Zeva-Ego/">Project ↗</a></div>
+              </article>
+              <article data-psi-panel="zetta" hidden>
+                <p class="psi-eyebrow">03 / HARNESS · CLOSED-LOOP EVOLUTION</p>
+                <h3>Zetta (ζ)</h3>
+                <p class="psi-subtitle">Closed-Loop Physical Intelligence with Online Learning</p>
+                <p>A closed-loop harness around the robot policy: code critics check execution, diagnose failures, and guide correction and recovery. Execution experience feeds reusable skills and harness improvements, connecting on-robot feedback with continual evolution.</p>
+                <p class="psi-result">1K+ GitHub stars in three weeks · Hugging Face Daily Papers #1</p>
+                <div class="psi-links"><a href="https://arxiv.org/abs/2608.16590">Paper ↗</a><a href="https://mp.weixin.qq.com/s/dgrptmhUPzZwcubdwUAqFw">机器之心 ↗</a></div>
+              </article>
+              <article data-psi-panel="infra" hidden>
+                <p class="psi-eyebrow">04 / INFRASTRUCTURE · ROBOT ↔ CLOUD</p>
+                <h3>Z-Infra</h3>
+                <p class="psi-subtitle">Infrastructure for execution and continual learning</p>
+                <p>On robots, Z-Infra supports on-device inference, model compression, real-time communication, and shared KV cache. On servers, it supports training and distillation, data pipelines, robot and simulation workflows, and long-term memory.</p>
+                <p class="psi-result">Architecture component · Connects interaction traces with updated models and harnesses.</p>
+              </article>
+              <article data-psi-panel="system2" hidden>
+                <p class="psi-eyebrow">05 / REASONING · SYSTEM 2</p>
+                <h3>Reasoning, planning &amp; continual distillation</h3>
+                <p class="psi-subtitle">High-level guidance, invoked when needed</p>
+                <p>On the robot, a small multimodal language model provides subtask plans, tool calls, and recovery guidance when execution needs higher-level reasoning. In the cloud, the diagram connects larger teacher models to continual distillation and an updated small model.</p>
+                <p class="psi-result">Architecture component · Complements the System 1 Zeva policy and Zetta harness.</p>
+              </article>
+            </div>
+            <noscript><p>Enable JavaScript to switch module details. See the Research section below for all publications.</p></noscript>
+          </section>
+          <script src="psi-overview.js" defer></script>
+
           <!-- News & Highlights -->
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
             <tr>
